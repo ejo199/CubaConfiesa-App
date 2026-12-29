@@ -1,4 +1,4 @@
-const CACHE_NAME='cubaconfiesa-v143';
+const CACHE_NAME='cubaconfiesa-v144';
 const APP_SHELL=['./','./index.html','./manifest.json','./icon.svg'];
 const SUPABASE_CLIENT='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
 self.addEventListener('install',event=>{
@@ -20,7 +20,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET')return;
  const url=new URL(request.url);
- if(url.origin==='https://'+ 'kuhsalbnknqeeiqeydtl.supabase.co')return;
+ if(url.origin==='https://kuhsalbnknqeeiqeydtl.supabase.co')return;
  if(url.origin==='https://cdn.jsdelivr.net'&&url.href===SUPABASE_CLIENT){
   event.respondWith((async()=>{const cache=await caches.open(CACHE_NAME);const hit=await cache.match(request);if(hit)return hit;try{const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response;}catch(_){return new Response('',{status:503,statusText:'Offline'});}})());return;
  }
