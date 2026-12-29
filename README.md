@@ -1,20 +1,26 @@
 # CubaConfiesa
 
-**Creado por Glich.** Primera versión web instalable con diseño oscuro inspirado en Cuba.
+**Creado por Glich.** Aplicación web instalable (PWA) con identidad visual cubana.
 
-## Incluye
+## Incluye en esta versión
 - Navegación: Inicio, Mensajes, Premium y Perfil.
-- Enlace personal de demostración.
-- Bandeja de mensajes de prueba guardados localmente.
+- Enlace de perfil de demostración.
 - Pantalla Premium propuesta: 200 CUP por 10 días. Número mostrado: +53 55338519.
-- Aviso de que los comprobantes requieren verificación; no hay cobro ni activación automática.
-- Privacidad, normas y opciones informativas de reportes.
+- Identidad visual con la bandera de Cuba.
+- Avisos claros sobre privacidad, pagos y funciones aún no disponibles.
 - Manifiesto PWA, icono y caché básica para abrir la interfaz previamente cargada sin conexión.
 
-## Probar
-Publica el repositorio con GitHub Pages (Settings → Pages → Deploy from a branch → main → /(root)), espera a que termine la publicación y abre el enlace HTTPS. En Chrome Android podrás usar “Añadir a pantalla de inicio” si aparece la opción.
+## Importante: SMS, recargas y mensajes
+- **No hay lectura de SMS.** Esta PWA no puede leer los SMS del teléfono y no solicita ese permiso.
+- No existe una integración oficial de verificación de recargas conectada en esta versión.
+- No se activa Premium automáticamente por SMS, OCR ni capturas de pantalla.
+- El formulario de mensajes es una vista previa: los mensajes no se envían ni se reciben entre usuarios.
+- No hay cuentas, backend, base de datos ni moderación real todavía.
 
-## Limitaciones importantes
-Esta es una **demo local**, no el servicio final. Los mensajes no se transmiten a otros usuarios; no hay cuentas, backend, moderación real, pagos ni OCR. La pantalla de comprobante es solo informativa. La caché offline no permite enviar ni recibir mensajes sin internet.
+La verificación futura de pagos necesitará un método legítimo, seguro e independiente, administrado con supervisión adulta. No se deben subir capturas con números, saldos u otros datos personales.
 
-Antes de producción se necesita backend seguro, autenticación, base de datos, protección contra abuso, revisión de pagos y políticas de privacidad completas. No guardes secretos ni credenciales en este repositorio público.
+## Instalar en Android
+Abre la URL HTTPS de GitHub Pages en Chrome y, si aparece la opción, selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**. La caché permite abrir la interfaz que ya se cargó; enviar y recibir mensajes requiere conexión y un backend que aún no está implementado.
+
+## Publicación
+GitHub Pages se configura desde **Settings → Pages → Deploy from a branch → main → /(root)**.
