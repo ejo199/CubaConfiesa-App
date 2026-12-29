@@ -4,11 +4,14 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.view.ViewGroup
 import android.view.WindowManager
 import org.json.JSONObject
+import androidx.webkit.WebViewAssetLoader
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
@@ -20,6 +23,11 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         receiveSharedText(intent)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+
         web = WebView(this)
         web.layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -27,9 +35,17 @@ class MainActivity : Activity() {
         )
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
-        web.settings.allowFileAccess = true
-        web.settings.allowContentAccess = true
+        web.settings.allowFileAccess = false
+        web.settings.allowContentAccess = false
+        web.settings.javaScriptCanOpenWindowsAutomatically = false
         web.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                return request?.url?.let { assetLoader.shouldInterceptRequest(it) }
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 pageReady = true
@@ -38,8 +54,9 @@ class MainActivity : Activity() {
         }
         web.webChromeClient = WebChromeClient()
         setContentView(web)
+
         if (savedInstanceState == null) {
-            web.loadUrl("file:///android_asset/site/index.html")
+            web.loadUrl("https://appassets.androidplatform.net/assets/site/index.html")
         } else {
             web.restoreState(savedInstanceState)
         }
