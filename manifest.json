@@ -1,7 +1,7 @@
 {
   "name": "CubaConfiesa",
   "short_name": "Confiesa",
-  "description": "Tu espacio para compartir pensamientos.",
+  "description": "Mensajes anónimos para expresarte con respeto.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
