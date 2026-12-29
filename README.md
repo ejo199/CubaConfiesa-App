@@ -1,6 +1,6 @@
 # SOS
 
-**Creado por Glich.** Aplicación web instalable (PWA) con identidad visual cubana.
+**Creado por Glich.** Aplicación web instalable (PWA) con identidad visual roja de SOS.
 
 ## Funciones de la versión actual
 - Navegación: Inicio, Mensajes, Premium y Perfil.
