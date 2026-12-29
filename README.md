@@ -1,4 +1,4 @@
-# CubaConfiesa
+# SOS
 
 **Creado por Glich.** Aplicación web instalable (PWA) con identidad visual cubana.
 
