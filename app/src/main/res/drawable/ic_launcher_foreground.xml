@@ -1,13 +1,11 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#102B58" android:pathData="M0,0 H108 V108 H0 Z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M12,12 H96 V52 H12 Z"/>
-    <path android:fillColor="#0050A4" android:pathData="M12,12 H96 V20 H12 Z M12,28 H96 V36 H12 Z M12,44 H96 V52 H12 Z"/>
-    <path android:fillColor="#D71935" android:pathData="M12,12 L48,32 L12,52 Z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M23,23 L26,30 L34,30 L28,35 L30,43 L23,38 L16,43 L18,35 L12,30 L20,30 Z"/>
-    <path android:fillColor="#F8FBFF" android:pathData="M13,60 Q13,56 18,56 H90 Q95,56 95,61 V91 Q95,96 90,96 H18 Q13,96 13,91 Z"/>
-    <path android:strokeColor="#1B4F88" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M16,61 L54,88 L92,61"/>
-    <path android:fillColor="#D71935" android:pathData="M42,59 Q54,49 66,59 L62,69 Q54,76 46,69 Z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M54,57 L56,62 L61,63 L57,66 L58,71 L54,68 L50,71 L51,66 L47,63 L52,62 Z"/>
+    <path android:fillColor="#D71935" android:pathData="M0,0 H108 V108 H0 Z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M18,37 C18,29 24,25 33,25 C41,25 46,29 46,36 C46,43 40,46 32,49 C23,52 18,55 18,63 C18,71 24,76 33,76 C42,76 47,72 47,64"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M43,50 C43,35 50,25 61,25 C72,25 79,35 79,50 C79,65 72,76 61,76 C50,76 43,65 43,50 Z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M62,37 C62,29 68,25 77,25 C85,25 90,29 90,36 C90,43 84,46 76,49 C67,52 62,55 62,63 C62,71 68,76 77,76 C86,76 91,72 91,64"/>
 </vector>
