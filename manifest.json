@@ -1,7 +1,7 @@
 {
   "name": "CubaConfiesa",
   "short_name": "Confiesa",
-  "description": "Mensajes anónimos en cartas para expresarte con respeto. Versión 1.4.3.",
+  "description": "Mensajes anónimos en cartas para expresarte con respeto. Versión 1.4.4.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
