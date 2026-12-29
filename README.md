@@ -1,35 +1,49 @@
 # SOS
 
-**Creado por Glich.** Aplicación web instalable (PWA) con identidad visual roja de SOS.
+**Creado por Glich.** SOS continúa el proyecto CubaConfiesa conservando su backend y sus funciones, con identidad visual roja.
 
-## Funciones de la versión actual
-- Navegación: Inicio, Mensajes, Premium y Perfil.
-- Enlace de perfil de demostración.
-- Vista previa del futuro registro con número cubano (+53) y nombre de usuario.
-- Pantalla Premium propuesta: 200 CUP por 10 días. Número mostrado: +53 55338519.
-- Avisos de privacidad, pagos y funciones aún no disponibles.
-- Manifiesto PWA, icono y caché básica para abrir la interfaz previamente cargada sin conexión.
+## Funciones conectadas
 
-## Diseño previsto para cuentas y Premium
-1. El usuario creará una cuenta con un nombre de usuario y un número cubano.
-2. El número deberá verificarse mediante un proceso seguro de titularidad; no se debe publicar ni mostrar a otros usuarios.
-3. Una recarga solo podrá asociarse a esa cuenta si existe confirmación fiable del operador o un mecanismo de verificación independiente.
-4. Premium se activará en el servidor solo después de confirmar la operación y se registrará la fecha de vencimiento.
+- Registro e inicio de sesión con correo y contraseña mediante Supabase Auth.
+- Perfil con nombre de usuario y enlace personal.
+- Envío de mensajes anónimos desde el enlace público, sin exigir cuenta al remitente.
+- Bandeja privada de mensajes, actualización en tiempo real y avisos del navegador cuando el dispositivo los permite.
+- Compartir un mensaje como imagen.
+- Reportar mensajes y retirarlos de la bandeja.
+- Cola administrativa de reportes: revisar, cerrar o retirar un mensaje.
+- Panel administrativo con estadísticas y revisión de pedidos Premium.
+- PWA instalable y aplicación Android WebView con recursos empaquetados.
 
-## SMS y seguridad
-- **No hay lectura de SMS en esta PWA.** Una web instalable no tiene acceso general a los SMS del teléfono.
-- No existe una API oficial de confirmación de recargas conectada en este proyecto.
-- No se debe conceder acceso general a los SMS ni confiar solo en el texto de un mensaje, porque puede ser falso, reenviado o no corresponder a la transacción.
-- Si en el futuro se evalúa una app Android nativa, el acceso tendría que ser opcional, limitado a un flujo de verificación claramente explicado y sin recopilar otros mensajes; aun así, el SMS no sustituye la confirmación independiente del operador.
-- No se activa Premium automáticamente por SMS, OCR ni capturas de pantalla.
+## Backend
 
-## Limitaciones actuales
-- El formulario de mensajes es una vista previa: los mensajes no se envían ni se reciben entre usuarios.
-- El registro mostrado es una vista previa: no crea cuentas ni guarda números.
-- No hay backend, base de datos, autenticación, pagos ni moderación real.
-- La caché offline permite abrir la interfaz previamente cargada; las funciones en línea requieren internet.
+El backend existente de CubaConfiesa se conserva. El proyecto Supabase contiene perfiles, mensajes, reportes, bloqueos, pedidos Premium y límites de envío; las tablas expuestas tienen Row Level Security activado. Las funciones de servidor validan la sesión o limitan el envío anónimo.
 
-## Instalar en Android
-Abre la URL HTTPS de GitHub Pages en Chrome y, si aparece la opción, selecciona **Instalar aplicación** o **Añadir a pantalla de inicio**.
+La función `admin-moderation` requiere una sesión válida y comprueba el rol de administrador en el servidor. El acceso a `is_admin_user` se limita al rol de servicio; el cliente no puede consultar qué cuentas son administradoras.
 
-Antes de producción se necesita un backend seguro, autenticación, protección de datos, moderación, políticas de privacidad y un método legítimo de verificación de pagos administrado con supervisión adulta. No guardes secretos ni credenciales en este repositorio público.
+## Seguridad y límites
+
+- Los mensajes anónimos no revelan la identidad del remitente al destinatario. El servidor aplica límites de frecuencia, pero el sistema aún requiere pruebas de abuso y moderación operativa antes de abrirlo al público.
+- Los reportes quedan en una cola administrativa. El administrador debe revisarlos con regularidad.
+- No se leen los SMS del teléfono. Android solo recibe texto que el usuario comparte manualmente con SOS.
+- Un SMS o una captura no confirma por sí solo un pago. La activación Premium requiere revisión humana independiente; no existe conexión oficial de confirmación de recargas.
+- Las funciones en línea necesitan Internet. La interfaz local puede abrirse sin conexión, pero no puede registrar, enviar ni sincronizar mensajes offline.
+- No se deben publicar claves privadas ni la clave `service_role` en el cliente. La clave publicable incluida en la web está diseñada para uso público y depende de RLS y de las funciones seguras.
+
+## Android y compilación
+
+- Android usa WebViewAssetLoader para servir los archivos empaquetados mediante un origen HTTPS local, evitando el origen opaco de `file://`.
+- El workflow de GitHub Actions compila la APK desde `main` y `sos/rebrand`.
+- La publicación de la APK se realiza en el release `sos-android-latest` como `SOS.apk`.
+- La compilación correcta no sustituye las pruebas funcionales en dispositivos reales.
+
+## Antes de publicar
+
+1. Ejecutar la compilación Android y comprobar que el APK se instala y abre.
+2. Probar registro, inicio/cierre de sesión, recuperación de contraseña y enlace personal.
+3. Probar envío anónimo, recepción, actualización de bandeja, reporte y retirada de mensajes.
+4. Probar que una cuenta normal no puede entrar al panel de administración y que solo las cuentas autorizadas pueden moderar.
+5. Revisar la configuración de correo de Supabase, dominios de redirección y protección contra contraseñas filtradas.
+6. Confirmar la URL pública de GitHub Pages y probarla desde otro dispositivo.
+7. Definir política de privacidad, edad mínima, canal de soporte y supervisión de moderación antes de aceptar usuarios reales.
+
+**Estado:** implementación en revisión. No anunciar SOS como lista para producción hasta que las pruebas anteriores terminen correctamente.
