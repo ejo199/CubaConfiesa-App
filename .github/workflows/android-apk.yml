@@ -1,4 +1,4 @@
-name: Build CubaConfiesa APK
+name: Build SOS APK
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Package CubaConfiesa web app for offline use
+      - name: Package SOS web app for offline use
         run: |
           mkdir -p app/src/main/assets/site
           cp index.html manifest.json icon.svg app/src/main/assets/site/
@@ -40,7 +40,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-latest
-          name: CubaConfiesa Android APK
+          name: SOS Android APK
           prerelease: true
           make_latest: false
           files: app/build/outputs/apk/debug/app-debug.apk
