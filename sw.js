@@ -1,4 +1,4 @@
-const CACHE_NAME='cubaconfiesa-v149';
+const CACHE_NAME='cubaconfiesa-v150';
 const APP_SHELL=['./','./index.html','./manifest.json','./icon.svg'];
 const SUPABASE_CLIENT='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
 self.addEventListener('install',event=>{
