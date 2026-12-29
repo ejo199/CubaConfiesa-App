@@ -37,7 +37,7 @@ const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{
 let currentUser=null,profileUrl="",messageChannel=null;
 const $=s=>document.querySelector(s);
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>show(x.dataset.go));
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{show(x.dataset.go);if(x.dataset.go==='mensajes'&&currentUser){loadInbox();if('Notification' in window&&Notification.permission==='default')requestNotificationPermission();}});
 
 window.onCubacelSmsShared=async function(sharedText){
  const sms=String(sharedText||'').trim().slice(0,2000);if(!sms)return;
