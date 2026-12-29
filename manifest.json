@@ -1,7 +1,7 @@
 {
   "name": "SOS",
   "short_name": "SOS",
-  "description": "Mensajes anónimos en cartas para expresarte con respeto. Versión 1.6.0.",
+  "description": "Mensajes anónimos en cartas para expresarte con respeto. Versión 1.6.1.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
