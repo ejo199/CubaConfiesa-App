@@ -1,19 +1,24 @@
 package com.glich.cubaconfiesa
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.view.ViewGroup
 import android.view.WindowManager
+import org.json.JSONObject
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
+    private var pendingSharedSms: String? = null
+    private var pageReady = false
 
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        receiveSharedText(intent)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         web = WebView(this)
         web.layoutParams = ViewGroup.LayoutParams(
@@ -24,7 +29,13 @@ class MainActivity : Activity() {
         web.settings.domStorageEnabled = true
         web.settings.allowFileAccess = true
         web.settings.allowContentAccess = true
-        web.webViewClient = WebViewClient()
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                pageReady = true
+                deliverSharedText()
+            }
+        }
         web.webChromeClient = WebChromeClient()
         setContentView(web)
         if (savedInstanceState == null) {
@@ -32,6 +43,33 @@ class MainActivity : Activity() {
         } else {
             web.restoreState(savedInstanceState)
         }
+    }
+
+    private fun receiveSharedText(incoming: Intent?) {
+        if (incoming?.action == Intent.ACTION_SEND && incoming.type == "text/plain") {
+            pendingSharedSms = incoming.getCharSequenceExtra(Intent.EXTRA_TEXT)
+                ?.toString()
+                ?.trim()
+                ?.take(2000)
+        }
+    }
+
+    private fun deliverSharedText() {
+        val text = pendingSharedSms ?: return
+        if (!pageReady || !this::web.isInitialized) return
+        pendingSharedSms = null
+        val safeText = JSONObject.quote(text)
+        web.evaluateJavascript(
+            "if (window.onCubacelSmsShared) { window.onCubacelSmsShared($safeText); }",
+            null
+        )
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        receiveSharedText(intent)
+        if (pageReady) web.post { deliverSharedText() }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
