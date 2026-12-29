@@ -11,8 +11,8 @@ android {
         applicationId = "com.glich.cubaconfiesa"
         minSdk = 23
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.4.9"
+        versionCode = 10
+        versionName = "1.5.0"
     }
 
     // Keep Java and Kotlin bytecode targets aligned for the Android build.
