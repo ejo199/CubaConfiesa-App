@@ -1,6 +1,6 @@
-const CACHE_NAME='sos-v151';
+const CACHE_NAME='sos-v161';
 const APP_SHELL=['./','./index.html','./manifest.json','./icon.svg'];
-const SUPABASE_CLIENT='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+const SUPABASE_CLIENT='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
