@@ -11,8 +11,8 @@ android {
         applicationId = "com.glich.cubaconfiesa"
         minSdk = 23
         targetSdk = 35
-        versionCode = 10
-        versionName = "1.6.0"
+        versionCode = 11
+        versionName = "1.6.1"
     }
 
     // Keep Java and Kotlin bytecode targets aligned for the Android build.
@@ -24,4 +24,8 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    implementation("androidx.webkit:webkit:1.15.0")
 }
